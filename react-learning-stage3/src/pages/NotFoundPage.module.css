@@ -1,0 +1,12 @@
+.notfound {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+}
+.notfound h1 {
+    font-size: 4rem;
+    line-height: 120%;
+    font-weight: 500;
+}

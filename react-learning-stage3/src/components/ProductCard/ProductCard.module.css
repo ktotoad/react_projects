@@ -1,0 +1,30 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+  }
+  
+  .title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 130%;
+  }
+  
+  .price {
+    margin: 0;
+    color: #666;
+  }
+  
+  .link {
+    margin-top: auto;
+    color: #0066cc;
+    text-decoration: none;
+  }
+  
+  .link:hover {
+    text-decoration: underline;
+  }

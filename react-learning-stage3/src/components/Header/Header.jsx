@@ -6,6 +6,7 @@ const Header = ({ item }) => {
     <header className={styles.header}>
         <div className="container">
           <nav>
+            <Link to="/">Главная</Link>
             <Link to="/catalog">Каталог</Link>
             <Link to="/cart">Корзина</Link>
           </nav>

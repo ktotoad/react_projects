@@ -1,6 +1,8 @@
 import styles from './CartItem.module.css';
+import QuantityCounter from '../QuantityCounter/QuantityCounter';
 
-const CartItem = ({ item, onRemoveFromCart }) => {
+const CartItem = ({ item, onAddToCart, onDecreaseFromCart, onRemoveFromCart }) => {
+    console.log('CartItem handlers:', { onAddToCart, onDecreaseFromCart });
     return (
       <article className={styles.cartItem}>
         <div className={styles.cartItemBody}>
@@ -9,10 +11,17 @@ const CartItem = ({ item, onRemoveFromCart }) => {
                 {item.price * item.count} руб.
             </p>
         </div>
-        <button className={styles.removeButton}
-            onClick={() => onRemoveFromCart(item.id)}>
-            Удалить
-        </button>
+        <div className={styles.cartItemBody}>
+            <button className={styles.removeButton}
+                onClick={() => onRemoveFromCart(item.id)}>
+                Удалить
+            </button>
+            <QuantityCounter
+                count={item.count}
+                onAddToCart={() => onAddToCart(item.id)}
+                onDecreaseFromCart={() => onDecreaseFromCart(item.id)}
+            /> 
+        </div>
       </article>
     );
   };

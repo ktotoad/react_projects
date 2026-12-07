@@ -6,7 +6,7 @@ import ProductCard from '../components/ProductCard/ProductCard';
 
 import styles from './Catalog.module.css';
 
-const Catalog = ({ onAddToCart }) => {
+const Catalog = ({ cart, onAddToCart, onDecreaseFromCart }) => {
   const [searchText, setSearchText] = useState('');
 
   const filteredProducts = catalogList.filter((item) =>
@@ -29,13 +29,20 @@ const Catalog = ({ onAddToCart }) => {
           </p>
         ) : (
           <div className={styles.grid}>
-            {filteredProducts.map((item) => (
-              <ProductCard
-                key={item.id}
-                item={item}
-                onAddToCart={onAddToCart}
-              />
-            ))}
+            {filteredProducts.map((item) => {
+              // ищем товар в корзине
+              const cartItem = cart.find((c) => c.id === item.id);
+              
+              return (
+                <ProductCard
+                  key={item.id}
+                  item={item}
+                  cartCount={cartItem ? cartItem.count : 0}
+                  onAddToCart={onAddToCart}
+                  onDecreaseFromCart={onDecreaseFromCart}
+                />
+              );
+            })}
           </div>
         )}
       </div>

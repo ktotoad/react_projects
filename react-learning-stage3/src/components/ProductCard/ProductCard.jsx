@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import styles from './ProductCard.module.css';
+import QuantityCounter from '../QuantityCounter/QuantityCounter';
 
-const ProductCard = ({ item, onAddToCart }) => {
+const ProductCard = ({ item, cartCount, onAddToCart, onDecreaseFromCart }) => {
   return (
     <article className={styles.card}>
       <h2 className={styles.title}>{item.name}</h2>
@@ -16,10 +17,19 @@ const ProductCard = ({ item, onAddToCart }) => {
       >
         Подробнее
       </Link>
-      <button className={styles.addButton}
-        onClick={() => onAddToCart(item.id)}>
-        В корзину
-      </button>
+
+      {cartCount === 0 ? (
+        <button className={styles.addButton}
+          onClick={() => onAddToCart(item.id)}>
+          В корзину
+        </button>
+      ) : (
+        <QuantityCounter
+          count={cartCount}
+          onAddToCart={() => onAddToCart(item.id)}
+          onDecreaseFromCart={() => onDecreaseFromCart(item.id)}
+        /> 
+      )}
     </article>
   );
 };

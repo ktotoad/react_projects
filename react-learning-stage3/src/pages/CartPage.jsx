@@ -4,7 +4,7 @@ import { catalogList } from '../data/catalog';
 
 import CartItem from '../components/CartItem/CartItem';
 
-const CartPage = ({ cart, onRemoveFromCart }) => {
+const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart }) => {
     
     const cartWithProducts = cart.map((cartItem) => {
         const product = catalogList.find((p) => p.id === cartItem.id);
@@ -27,6 +27,8 @@ const CartPage = ({ cart, onRemoveFromCart }) => {
                         <CartItem
                             key={cartItem.id}
                             item={cartItem}
+                            onAddToCart={onAddToCart}
+                            onDecreaseFromCart={onDecreaseFromCart}
                             onRemoveFromCart={onRemoveFromCart}
                         />
                     )))}

@@ -37,6 +37,18 @@ const App = () => {
       return [...prevCart, { id, count: 1 }];
     });
   };
+
+  const handleDecreaseFromCart = (id) => {
+    setCart((prevCart) =>
+      prevCart
+        // уменьшаем count у нужного товара
+        .map((item) =>
+          item.id === id ? { ...item, count: item.count - 1 } : item
+        )
+        // и сразу выкидываем позиции, где count стал 0
+        .filter((item) => item.count > 0)
+    );
+  };
   
   const handleRemoveFromCart = (id) => {
     setCart((prevCart) => prevCart.filter((item) => item.id !== id));
@@ -55,7 +67,9 @@ const App = () => {
         <Route
           path="/catalog"
           element={<Catalog 
+            cart={cart}  
             onAddToCart={handleAddToCart} 
+            onDecreaseFromCart={handleDecreaseFromCart}
           />}
         />
 
@@ -64,6 +78,8 @@ const App = () => {
           element={<CartPage 
             cart={cart}
             onRemoveFromCart={handleRemoveFromCart}
+            onAddToCart={handleAddToCart} 
+            onDecreaseFromCart={handleDecreaseFromCart}
           />}
         />
 

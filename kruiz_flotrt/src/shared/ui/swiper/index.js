@@ -1,1 +1,0 @@
-export { CustomSwiper } from './CustomSwiper';

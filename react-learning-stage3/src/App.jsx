@@ -3,8 +3,9 @@ import {
   Routes,
   Route,
   Navigate,
-  Link
 } from 'react-router-dom';
+
+import { useState } from 'react';
 
 import Catalog from './pages/Catalog';
 import ProductPage from './pages/ProductPage';
@@ -14,9 +15,36 @@ import CartPage from './pages/CartPage';
 import Header from './components/Header/Header';
 
 const App = () => {
+
+  const [cart, setCart] = useState([]);
+
+  const cartCount = cart.reduce((sum, item) => sum + item.count, 0);
+
+  const handleAddToCart = (id) => {
+    setCart((prevCart) => {
+      const existing = prevCart.find((item) => item.id === id);
+  
+      // Товар уже в корзине — увеличиваем количество
+      if (existing) {
+        return prevCart.map((item) =>
+          item.id === id
+            ? { ...item, count: item.count + 1 }
+            : item
+        );
+      }
+  
+      // Товара нет — добавляем новый
+      return [...prevCart, { id, count: 1 }];
+    });
+  };
+  
+  const handleRemoveFromCart = (id) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  };
+
   return (
     <BrowserRouter>
-      <Header></Header>
+      <Header cartCount={cartCount} />
 
       <Routes>
         <Route
@@ -26,12 +54,17 @@ const App = () => {
 
         <Route
           path="/catalog"
-          element={<Catalog />}
+          element={<Catalog 
+            onAddToCart={handleAddToCart} 
+          />}
         />
 
         <Route
           path="/cart"
-          element={<CartPage />}
+          element={<CartPage 
+            cart={cart}
+            onRemoveFromCart={handleRemoveFromCart}
+          />}
         />
 
         <Route

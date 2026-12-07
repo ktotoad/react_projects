@@ -28,3 +28,18 @@
   .link:hover {
     text-decoration: underline;
   }
+  
+  .addButton {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .addButton:hover {
+    background: #0052a3;
+  }

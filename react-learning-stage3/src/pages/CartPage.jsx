@@ -1,10 +1,42 @@
 import styles from './CartPage.module.css';
 
-const CartPage = () => {
+import { catalogList } from '../data/catalog';
+
+import CartItem from '../components/CartItem/CartItem';
+
+const CartPage = ({ cart, onRemoveFromCart }) => {
+    
+    const cartWithProducts = cart.map((cartItem) => {
+        const product = catalogList.find((p) => p.id === cartItem.id);
+        return { ...cartItem, ...product };
+    });
+
+    const total = cartWithProducts.reduce(
+        (sum, item) => sum + item.price * item.count,
+        0
+    );
+
     return (
-        <div className={styles.cartpage}>
-            <h1>Корзина</h1>
-        </div>
+        <section className={styles.cartpage}>
+            <div className="container">
+                <h1>Корзина</h1>
+                <div className={styles.cartitems}>
+                    {cartWithProducts.length === 0 ? (
+                        <p>Корзина пуста</p>
+                    ) : (cartWithProducts.map((cartItem) => (
+                        <CartItem
+                            key={cartItem.id}
+                            item={cartItem}
+                            onRemoveFromCart={onRemoveFromCart}
+                        />
+                    )))}
+                </div>
+
+                {cartWithProducts.length > 0 && (
+                    <p className={styles.total}>Итого: {total} руб.</p>
+                )}
+            </div>
+        </section>
     );
 };
 

@@ -1,0 +1,25 @@
+.cartItem {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1em;
+    border-radius: 2em;
+    background: #f0f0f0;
+}
+  
+.removeButton {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+  
+.removeButton:hover {
+    background: #0052a3;
+}

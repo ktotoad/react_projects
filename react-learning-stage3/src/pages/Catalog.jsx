@@ -6,7 +6,7 @@ import ProductCard from '../components/ProductCard/ProductCard';
 
 import styles from './Catalog.module.css';
 
-const Catalog = () => {
+const Catalog = ({ onAddToCart }) => {
   const [searchText, setSearchText] = useState('');
 
   const filteredProducts = catalogList.filter((item) =>
@@ -33,6 +33,7 @@ const Catalog = () => {
               <ProductCard
                 key={item.id}
                 item={item}
+                onAddToCart={onAddToCart}
               />
             ))}
           </div>

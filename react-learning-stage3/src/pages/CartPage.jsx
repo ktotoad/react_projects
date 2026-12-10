@@ -22,8 +22,10 @@ const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart }) =
                 <h1>Корзина</h1>
                 <div className={styles.cartitems}>
                     {cartWithProducts.length === 0 ? (
-                        <p>Корзина пуста</p>
-                        <Link to="/catalog">Вернуться в каталог</Link>
+                        <div>
+                            <p>Корзина пуста</p>
+                            <Link to="/catalog">Вернуться в каталог</Link>
+                        </div>
                     ) : (cartWithProducts.map((cartItem) => (
                         <CartItem
                             key={cartItem.id}

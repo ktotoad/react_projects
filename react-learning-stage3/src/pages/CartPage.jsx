@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styles from './CartPage.module.css';
 
 import { catalogList } from '../data/catalog';

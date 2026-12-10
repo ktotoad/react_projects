@@ -6,9 +6,14 @@
 
 .cartbody {
     padding: 2em 0;
+}
+
+.cartempty {
     display: flex;
+    align-items: center;
+    justify-content: center;
     flex-direction: column;
-    gap: 5em;
+    gap: 3em;
 }
 
 .cartitems {

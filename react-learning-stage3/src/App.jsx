@@ -5,7 +5,7 @@ import {
   Navigate,
 } from 'react-router-dom';
 
-import { useState } from 'react';
+import { useState, useEffect  } from 'react';
 
 import Catalog from './pages/Catalog';
 import ProductPage from './pages/ProductPage';
@@ -15,10 +15,22 @@ import CartPage from './pages/CartPage';
 import Header from './components/Header/Header';
 
 const App = () => {
+  // 1. Ленивая инициализация: читаем из localStorage только один раз при старте
+  const [cart, setCart] = useState(() => {
+    const savedCart = localStorage.getItem('cart');
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
 
-  const [cart, setCart] = useState([]);
+  // 2. Синхронизация: при каждом изменении cart записываем его в localStorage
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }, [cart]);
 
   const cartCount = cart.reduce((sum, item) => sum + item.count, 0);
+
+  const handleClearCart = () => {
+    setCart([]); // useEffect сам обновит localStorage
+  };
 
   const handleAddToCart = (id) => {
     setCart((prevCart) => {
@@ -80,6 +92,7 @@ const App = () => {
             onRemoveFromCart={handleRemoveFromCart}
             onAddToCart={handleAddToCart} 
             onDecreaseFromCart={handleDecreaseFromCart}
+            onClearCart={handleClearCart} 
           />}
         />
 

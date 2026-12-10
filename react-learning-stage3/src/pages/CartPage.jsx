@@ -5,7 +5,7 @@ import { catalogList } from '../data/catalog';
 
 import CartItem from '../components/CartItem/CartItem';
 
-const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart }) => {
+const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart, onClearCart }) => {
     
     const cartWithProducts = cart.map((cartItem) => {
         const product = catalogList.find((p) => p.id === cartItem.id);
@@ -28,23 +28,30 @@ const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart }) =
                             <Link to="/catalog">Вернуться в каталог</Link>
                         </div>
                     ) : (
-                        <div className={styles.cartitems}>
-                            {cartWithProducts.map((cartItem) => (
-                                <CartItem
-                                    key={cartItem.id}
-                                    item={cartItem}
-                                    onAddToCart={onAddToCart}
-                                    onDecreaseFromCart={onDecreaseFromCart}
-                                    onRemoveFromCart={onRemoveFromCart}
-                                />
-                            ))}
-                        </div>    
+                        <>
+                            <div className={styles.cartitems}>
+                                {cartWithProducts.map((cartItem) => (
+                                    <CartItem
+                                        key={cartItem.id}
+                                        item={cartItem}
+                                        onAddToCart={onAddToCart}
+                                        onDecreaseFromCart={onDecreaseFromCart}
+                                        onRemoveFromCart={onRemoveFromCart}
+                                    />
+                                ))}
+                            </div>
+                            <div className={styles.footer}>    
+                                <p className={styles.total}>Итого: {total} руб.</p>
+                                <button 
+                                    className={styles.clearBtn} 
+                                    onClick={onClearCart}
+                                >
+                                    Очистить корзину
+                                </button>
+                            </div>
+                        </>
                     )}
                 </div>
-
-                {cartWithProducts.length > 0 && (
-                    <p className={styles.total}>Итого: {total} руб.</p>
-                )}
             </div>
         </section>
     );

@@ -26,7 +26,7 @@ const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart }) =
                         <div className={styles.cartempty}>
                             <p>Корзина пуста</p>
                             <Link to="/catalog">Вернуться в каталог</Link>
-                        <div/>
+                        </div>
                     ) : (
                         <div className={styles.cartitems}>
                             {cartWithProducts.map((cartItem) => (

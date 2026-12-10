@@ -26,19 +26,15 @@ const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart }) =
                             <p>Корзина пуста</p>
                             <Link to="/catalog">Вернуться в каталог</Link>
                         </>
-                    ) : (
-                        <div className={styles.cartitems}>
-                            cartWithProducts.map((cartItem) => (
-                                <CartItem
-                                    key={cartItem.id}
-                                    item={cartItem}
-                                    onAddToCart={onAddToCart}
-                                    onDecreaseFromCart={onDecreaseFromCart}
-                                    onRemoveFromCart={onRemoveFromCart}
-                                />
-                            ))
-                        </div>        
-                    )}
+                    ) : (cartWithProducts.map((cartItem) => (
+                        <CartItem
+                            key={cartItem.id}
+                            item={cartItem}
+                            onAddToCart={onAddToCart}
+                            onDecreaseFromCart={onDecreaseFromCart}
+                            onRemoveFromCart={onRemoveFromCart}
+                        />
+                    )))}
                 </div>
 
                 {cartWithProducts.length > 0 && (

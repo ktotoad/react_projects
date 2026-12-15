@@ -1,24 +1,67 @@
+import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-
-import { catalogList } from '../data/catalog';
 
 import styles from './ProductPage.module.css';
 
 const ProductPage = () => {
   const { id } = useParams();
 
-  const product = catalogList.find(
-    (item) => item.id === Number(id)
-  );
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  if (!product) {
+  const loadProduct = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const response = await fetch('/catalog.json');
+
+      if (!response.ok) {
+        throw new Error(`Ошибка HTTP: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      // Ищем товар по id (id из URL — строка, в JSON — число)
+      const found = data.find((item) => item.id === Number(id));
+
+      if (!found) {
+        throw new Error(`Товар с ID ${id} не найден`);
+      }
+
+      setProduct(found);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadProduct();
+  }, [id]); // ← пересоздаём запрос, если id в URL изменился
+
+  // 1. Загрузка
+  if (loading) {
     return (
       <section className={styles.page}>
-        <h1>Товар не найден</h1>
+        <div className={styles.loading}>Загрузка...</div>
+      </section>
+    );
+  }
 
-        <Link className={styles.backLink} to="/catalog">
-          Вернуться в каталог
-        </Link>
+  // 2. Ошибка
+  if (error) {
+    return (
+      <section className={styles.page}>
+        <div className={styles.error}>
+          <p>{error}</p>
+          <button onClick={loadProduct}>Повторить</button>
+          <Link className={styles.backLink} to="/catalog">
+            ← В каталог
+          </Link>
+        </div>
       </section>
     );
   }

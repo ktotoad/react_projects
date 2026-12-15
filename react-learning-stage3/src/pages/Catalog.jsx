@@ -19,7 +19,7 @@ const Catalog = ({ cart, onAddToCart, onDecreaseFromCart }) => {
       setLoading(true);
       setError(null);
 
-      const response = await fetch('/catalog.json');
+      const response = await fetch('/catalog-broken.json');
 
       if (!response.ok) {
         throw new Error(`Ошибка HTTP: ${response.status}`);

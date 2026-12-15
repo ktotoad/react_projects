@@ -20,13 +20,13 @@ const ProductCard = ({ item, cartCount, onAddToCart, onDecreaseFromCart }) => {
 
       {cartCount === 0 ? (
         <button className={styles.addButton}
-          onClick={() => onAddToCart(item.id)}>
+          onClick={() => onAddToCart(item)}>
           В корзину
         </button>
       ) : (
         <QuantityCounter
           count={cartCount}
-          onAddToCart={() => onAddToCart(item.id)}
+          onAddToCart={() => onAddToCart(item)}
           onDecreaseFromCart={() => onDecreaseFromCart(item.id)}
         /> 
       )}

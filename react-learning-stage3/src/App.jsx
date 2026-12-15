@@ -32,21 +32,30 @@ const App = () => {
     setCart([]); // useEffect сам обновит localStorage
   };
 
-  const handleAddToCart = (id) => {
+  const handleAddToCart = (product) => {
     setCart((prevCart) => {
-      const existing = prevCart.find((item) => item.id === id);
+      const existing = prevCart.find((item) => item.id === product.id);
   
       // Товар уже в корзине — увеличиваем количество
       if (existing) {
         return prevCart.map((item) =>
-          item.id === id
+          item.id === product.id
             ? { ...item, count: item.count + 1 }
             : item
         );
       }
   
       // Товара нет — добавляем новый
-      return [...prevCart, { id, count: 1 }];
+      // Сохраняем snapshot: id, name, price + count
+      return [
+        ...prevCart,
+        {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          count: 1,
+        },
+      ];
     });
   };
 

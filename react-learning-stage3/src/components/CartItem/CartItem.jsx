@@ -2,7 +2,6 @@ import styles from './CartItem.module.css';
 import QuantityCounter from '../QuantityCounter/QuantityCounter';
 
 const CartItem = ({ item, onAddToCart, onDecreaseFromCart, onRemoveFromCart }) => {
-    console.log('CartItem handlers:', { onAddToCart, onDecreaseFromCart });
     return (
       <article className={styles.cartItem}>
         <div className={styles.cartItemBody}>
@@ -18,7 +17,7 @@ const CartItem = ({ item, onAddToCart, onDecreaseFromCart, onRemoveFromCart }) =
             </button>
             <QuantityCounter
                 count={item.count}
-                onAddToCart={() => onAddToCart(item.id)}
+                onAddToCart={() => onAddToCart(item)}
                 onDecreaseFromCart={() => onDecreaseFromCart(item.id)}
             /> 
         </div>

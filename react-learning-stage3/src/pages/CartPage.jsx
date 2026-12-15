@@ -1,28 +1,19 @@
 import { Link } from 'react-router-dom';
 import styles from './CartPage.module.css';
 
-import { catalogList } from '../data/catalog';
-
 import CartItem from '../components/CartItem/CartItem';
 
 const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart, onClearCart }) => {
     
-    const cartWithProducts = cart.map((cartItem) => {
-        const product = catalogList.find((p) => p.id === cartItem.id);
-        return { ...cartItem, ...product };
-    });
-
-    const total = cartWithProducts.reduce(
-        (sum, item) => sum + item.price * item.count,
-        0
-    );
+    // cart уже содержит snapshot — никаких find не нужно!
+    const total = cart.reduce((sum, item) => sum + item.price * item.count, 0);
 
     return (
         <section className={styles.cartpage}>
             <div className="container">
                 <h1>Корзина</h1>
                 <div className={styles.cartbody}>
-                    {cartWithProducts.length === 0 ? (
+                    {cart.length === 0 ? (
                         <div className={styles.cartempty}>
                             <p>Корзина пуста</p>
                             <Link to="/catalog">Вернуться в каталог</Link>
@@ -30,10 +21,10 @@ const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart, onC
                     ) : (
                         <>
                             <div className={styles.cartitems}>
-                                {cartWithProducts.map((cartItem) => (
+                                {cart.map((item) => (
                                     <CartItem
-                                        key={cartItem.id}
-                                        item={cartItem}
+                                        key={item.id}
+                                        item={item}
                                         onAddToCart={onAddToCart}
                                         onDecreaseFromCart={onDecreaseFromCart}
                                         onRemoveFromCart={onRemoveFromCart}

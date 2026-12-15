@@ -57,7 +57,11 @@ const ProductPage = () => {
       <section className={styles.page}>
         <div className={styles.error}>
           <p>{error}</p>
-          <button onClick={loadProduct}>Повторить</button>
+          <button 
+            className={styles.backButton} 
+            onClick={loadProduct}>
+            Повторить
+          </button>
           <Link className={styles.backLink} to="/catalog">
             ← В каталог
           </Link>

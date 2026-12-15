@@ -8,6 +8,10 @@ import styles from './Catalog.module.css';
 const Catalog = ({ cart, onAddToCart, onDecreaseFromCart }) => {
   const [searchText, setSearchText] = useState('');
 
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => { loadProducts(); }, []);
 
   const loadProducts = async () => {

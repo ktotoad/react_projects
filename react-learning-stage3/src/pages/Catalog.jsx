@@ -43,33 +43,48 @@ const Catalog = ({ cart, onAddToCart, onDecreaseFromCart }) => {
       <div className="container">
         <h1>Каталог</h1>
 
-        <SearchInput
-          value={searchText}
-          onChange={setSearchText}
-        />
+        <>
+          {// 1. Сначала проверяем загрузку
+            loading ? (
+              <div className={styles.loading}>Загрузка...</div>;
+            ) : error ? (
+              // 2. Потом проверяем ошибку
+              <div className={styles.error}>
+                <p>Не удалось загрузить каталог: {error}</p>
+                <button onClick={retry}>Повторить</button>
+              </div>
+            ) : (
+              <SearchInput
+                value={searchText}
+                onChange={setSearchText}
+              />
 
-        {filteredProducts.length === 0 ? (
-          <p className={styles.empty}>
-            Ничего не найдено
-          </p>
-        ) : (
-          <div className={styles.grid}>
-            {filteredProducts.map((item) => {
-              // ищем товар в корзине
-              const cartItem = cart.find((c) => c.id === item.id);
-              
-              return (
-                <ProductCard
-                  key={item.id}
-                  item={item}
-                  cartCount={cartItem ? cartItem.count : 0}
-                  onAddToCart={onAddToCart}
-                  onDecreaseFromCart={onDecreaseFromCart}
-                />
-              );
-            })}
-          </div>
-        )}
+              {filteredProducts.length === 0 ? (
+                <p className={styles.empty}>
+                  Ничего не найдено
+                </p>
+              ) : (
+                <div className={styles.grid}>
+                  {filteredProducts.map((item) => {
+                    // ищем товар в корзине
+                    const cartItem = cart.find((c) => c.id === item.id);
+                    
+                    return (
+                      <ProductCard
+                        key={item.id}
+                        item={item}
+                        cartCount={cartItem ? cartItem.count : 0}
+                        onAddToCart={onAddToCart}
+                        onDecreaseFromCart={onDecreaseFromCart}
+                      />
+                    );
+                  })}
+                </div>
+              )}
+            )
+          }
+        </>
+
       </div>
     </section>
   );

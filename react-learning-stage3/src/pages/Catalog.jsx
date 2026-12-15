@@ -44,12 +44,18 @@ const Catalog = ({ cart, onAddToCart, onDecreaseFromCart }) => {
       return <div className={styles.loading}>Загрузка...</div>;
     }
 
+    // 2. Потом проверяем ошибку
     if (error)  {
-      // 2. Потом проверяем ошибку
-      <div className={styles.error}>
-        <p>Не удалось загрузить каталог: {error}</p>
-        <button onClick={retry}>Повторить</button>
-      </div>
+      return (
+        <div className={styles.error}>
+          <p>Не удалось загрузить каталог: {error}</p>
+          <button 
+            className={styles.addButton} 
+            onClick={loadProducts}>
+            Повторить
+          </button>
+        </div>
+      )
     }
 
     return (

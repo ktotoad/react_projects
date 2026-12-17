@@ -2,15 +2,19 @@ import { useState, useEffect } from 'react';
 
 import SearchInput from '../components/SearchInput/SearchInput';
 import ProductCard from '../components/ProductCard/ProductCard';
+import { useCart } from '../context/CartContext';
 
 import styles from './Catalog.module.css';
 
-const Catalog = ({ cart, onAddToCart, onDecreaseFromCart }) => {
+const Catalog = () => {
   const [searchText, setSearchText] = useState('');
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // Берём обработчики из контекста
+  const { handleAddToCart, handleDecreaseFromCart } = useCart();
 
   useEffect(() => { loadProducts(); }, []);
 
@@ -80,8 +84,6 @@ const Catalog = ({ cart, onAddToCart, onDecreaseFromCart }) => {
                   key={item.id}
                   item={item}
                   cartCount={cartItem ? cartItem.count : 0}
-                  onAddToCart={onAddToCart}
-                  onDecreaseFromCart={onDecreaseFromCart}
                 />
               );
             })}

@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 import styles from './CartPage.module.css';
 
 import CartItem from '../components/CartItem/CartItem';
 
-const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart, onClearCart }) => {
+const CartPage = () => {
+    const { cart, handleRemoveFromCart, handleClearCart } = useCart();
     
     // cart уже содержит snapshot — никаких find не нужно!
     const total = cart.reduce((sum, item) => sum + item.price * item.count, 0);
@@ -22,20 +24,14 @@ const CartPage = ({ cart, onRemoveFromCart, onAddToCart, onDecreaseFromCart, onC
                         <>
                             <div className={styles.cartitems}>
                                 {cart.map((item) => (
-                                    <CartItem
-                                        key={item.id}
-                                        item={item}
-                                        onAddToCart={onAddToCart}
-                                        onDecreaseFromCart={onDecreaseFromCart}
-                                        onRemoveFromCart={onRemoveFromCart}
-                                    />
+                                    <CartItem key={item.id} item={item} />
                                 ))}
                             </div>
                             <div className={styles.footer}>    
                                 <p className={styles.total}>Итого: {total} руб.</p>
                                 <button 
                                     className={styles.clearBtn} 
-                                    onClick={onClearCart}
+                                    onClick={handleClearCart}
                                 >
                                     Очистить корзину
                                 </button>

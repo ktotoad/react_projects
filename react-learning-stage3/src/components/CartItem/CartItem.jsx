@@ -1,7 +1,10 @@
 import styles from './CartItem.module.css';
+import { useCart } from '../../context/CartContext';
 import QuantityCounter from '../QuantityCounter/QuantityCounter';
 
-const CartItem = ({ item, onAddToCart, onDecreaseFromCart, onRemoveFromCart }) => {
+const CartItem = ({ item }) => {
+    const { handleAddToCart, handleDecreaseFromCart, handleRemoveFromCart } = useCart();
+
     return (
       <article className={styles.cartItem}>
         <div className={styles.cartItemBody}>
@@ -12,17 +15,17 @@ const CartItem = ({ item, onAddToCart, onDecreaseFromCart, onRemoveFromCart }) =
         </div>
         <div className={styles.cartItemBody}>
             <button className={styles.removeButton}
-                onClick={() => onRemoveFromCart(item.id)}>
+                onClick={() => handleRemoveFromCart(item.id)}>
                 Удалить
             </button>
             <QuantityCounter
                 count={item.count}
-                onAddToCart={() => onAddToCart(item)}
-                onDecreaseFromCart={() => onDecreaseFromCart(item.id)}
+                onIncrease={() => handleAddToCart(item)}
+                onDecrease={() => handleDecreaseFromCart(item.id)}
             /> 
         </div>
       </article>
     );
-  };
+};
   
-  export default CartItem;
+export default CartItem;

@@ -20,7 +20,7 @@ const App = () => {
     <FavoriteProvider>
       <CartProvider>
         <BrowserRouter>
-          <Header cartCount={cartCount} />
+          <Header/>
 
           <Routes>
             <Route

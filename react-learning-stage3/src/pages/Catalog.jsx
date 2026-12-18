@@ -13,8 +13,8 @@ const Catalog = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Берём обработчики из контекста
-  const { handleAddToCart, handleDecreaseFromCart } = useCart();
+  // Берём cart из контекста (обработчики теперь не нужны — ProductCard сам их возьмёт)
+  const { cart } = useCart();
 
   useEffect(() => { loadProducts(); }, []);
 

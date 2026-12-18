@@ -20,8 +20,8 @@ const CartItem = ({ item }) => {
             </button>
             <QuantityCounter
                 count={item.count}
-                onIncrease={() => handleAddToCart(item)}
-                onDecrease={() => handleDecreaseFromCart(item.id)}
+                handleAddToCart={() => handleAddToCart(item)}
+                handleDecreaseFromCart={() => handleDecreaseFromCart(item.id)}
             /> 
         </div>
       </article>

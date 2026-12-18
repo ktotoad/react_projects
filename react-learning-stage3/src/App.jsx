@@ -30,22 +30,12 @@ const App = () => {
 
             <Route
               path="/catalog"
-              element={<Catalog 
-                cart={cart}  
-                onAddToCart={handleAddToCart} 
-                onDecreaseFromCart={handleDecreaseFromCart}
-              />}
+              element={<Catalog />}
             />
 
             <Route
               path="/cart"
-              element={<CartPage 
-                cart={cart}
-                onRemoveFromCart={handleRemoveFromCart}
-                onAddToCart={handleAddToCart} 
-                onDecreaseFromCart={handleDecreaseFromCart}
-                onClearCart={handleClearCart} 
-              />}
+              element={<CartPage />}
             />
 
             <Route 

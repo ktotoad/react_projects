@@ -83,7 +83,7 @@ const ProductPage = () => {
       <h1>{product.name}</h1>
       <button
         className={`${styles.favoriteBtn} ${isFavorite ? styles.active : ''}`}
-        onClick={() => toggleFavorite(item)}
+        onClick={() => toggleFavorite(product)}
         title={isFavorite ? 'Убрать из избранного' : 'В избранное'}
       >
         {isFavorite ? '❤️' : '🤍'}

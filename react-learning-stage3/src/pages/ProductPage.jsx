@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useFavorite } from '../../context/FavoriteContext';
+import { useFavorite } from '../context/FavoriteContext';
 
 import styles from './ProductPage.module.css';
 

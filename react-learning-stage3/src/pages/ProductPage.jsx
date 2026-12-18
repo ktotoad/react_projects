@@ -28,7 +28,7 @@ const ProductPage = () => {
       const data = await response.json();
 
       // Ищем товар по id (id из URL — строка, в JSON — число)
-      const found = data.find((item) => item.id === Number(id));
+      const found = data.find((product) => product.id === Number(id));
 
       if (!found) {
         throw new Error(`Товар с ID ${id} не найден`);

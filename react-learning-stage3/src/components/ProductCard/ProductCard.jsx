@@ -30,8 +30,8 @@ const ProductCard = ({ item, cartCount }) => {
       ) : (
         <QuantityCounter
           count={cartCount}
-          handleAddToCart={() => handleAddToCart(item)}
-          handleDecreaseFromCart={() => handleDecreaseFromCart(item.id)}
+          onAddToCart={() => handleAddToCart(item)}
+          onDecreaseFromCart={() => handleDecreaseFromCart(item.id)}
         /> 
       )}
     </article>

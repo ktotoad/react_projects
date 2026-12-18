@@ -8,46 +8,23 @@ const ProductPage = () => {
   const { id } = useParams();
   const { favorites, toggleFavorite } = useFavorite();
 
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const isFavorite = favorites.some((f) => f.id === product.id);
-
-  const loadProduct = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const response = await fetch('/catalog.json');
-
-      if (!response.ok) {
-        throw new Error(`Ошибка HTTP: ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      // Ищем товар по id (id из URL — строка, в JSON — число)
-      const found = data.find((product) => product.id === Number(id));
-
-      if (!found) {
-        throw new Error(`Товар с ID ${id} не найден`);
-      }
-
-      setProduct(found);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadProduct();
-  }, [id]); // ← пересоздаём запрос, если id в URL изменился
+  // Загружаем товар через React Query
+  const { data: product, isLoading, error } = useQuery({
+    queryKey: ['product', id],
+    queryFn: () =>
+      fetch('/catalog.json').then((res) => {
+        if (!res.ok) throw new Error(`Ошибка HTTP: ${res.status}`);
+        return res.json();
+      }).then((data) => {
+        const found = data.find((item) => item.id === Number(id));
+        if (!found) throw new Error(`Товар с ID ${id} не найден`);
+        return found;
+      }),
+    enabled: !!id,
+  });
 
   // 1. Загрузка
-  if (loading) {
+  if (isLoading) {
     return (
       <section className={styles.page}>
         <div className={styles.loading}>Загрузка...</div>
@@ -60,10 +37,8 @@ const ProductPage = () => {
     return (
       <section className={styles.page}>
         <div className={styles.error}>
-          <p>{error}</p>
-          <button 
-            className={styles.backButton} 
-            onClick={loadProduct}>
+          <p>{error.message}</p>
+          <button className={styles.backButton} onClick={() => window.location.reload()}>
             Повторить
           </button>
           <Link className={styles.backLink} to="/catalog">
@@ -73,6 +48,8 @@ const ProductPage = () => {
       </section>
     );
   }
+
+  const isFavorite = favorites.some((f) => f.id === product.id);
 
   return (
     <section className={styles.page}>

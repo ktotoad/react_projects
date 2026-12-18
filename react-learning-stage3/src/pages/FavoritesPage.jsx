@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useFavorite } from '../context/FavoriteContext';
+import { useCart } from '../context/CartContext';
 import ProductCard from '../components/ProductCard/ProductCard';
 import styles from './FavoritesPage.module.css';
 
 const FavoritesPage = () => {
     const { favorites } = useFavorite();
+    const { cart } = useCart();
   
     return (
       <section className={styles.favorites}>
@@ -20,13 +22,18 @@ const FavoritesPage = () => {
             </div>
           ) : (
             <div className={styles.grid}>
-              {favorites.map((item) => (
-                <ProductCard
-                  key={item.id}
-                  item={item}
-                  cartCount={0}
-                />
-              ))}
+              {favorites.map((item) => {
+                // ищем товар в корзине
+                const cartItem = cart.find((c) => c.id === item.id);
+                
+                return (
+                  <ProductCard
+                    key={item.id}
+                    item={item}
+                    cartCount={cartItem ? cartItem.count : 0}
+                  />
+                );
+              })}
             </div>
           )}
         </div>

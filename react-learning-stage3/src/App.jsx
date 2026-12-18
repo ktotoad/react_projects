@@ -17,7 +17,14 @@ import FavoritesPage from './pages/FavoritesPage';
 
 import Header from './components/Header/Header';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // данные свежие 5 минут
+      retry: 2,                 // 2 повтора при ошибке
+    },
+  },
+});
 
 const App = () => {
   return (

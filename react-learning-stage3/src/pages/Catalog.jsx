@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import SearchInput from '../components/SearchInput/SearchInput';
@@ -42,15 +42,10 @@ const Catalog = () => {
 
     return (
       <>
-        <SearchInput
-          value={searchText}
-          onChange={setSearchText}
-        />
+        <SearchInput value={searchText} onChange={setSearchText}/>
 
         {filteredProducts.length === 0 ? (
-          <p className={styles.empty}>
-            Ничего не найдено
-          </p>
+          <p className={styles.empty}>Ничего не найдено</p>
         ) : (
           <div className={styles.grid}>
             {filteredProducts.map((item) => {

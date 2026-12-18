@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 import SearchInput from '../components/SearchInput/SearchInput';
 import ProductCard from '../components/ProductCard/ProductCard';
@@ -8,43 +9,25 @@ import styles from './Catalog.module.css';
 
 const Catalog = () => {
   const [searchText, setSearchText] = useState('');
-
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  // Берём cart из контекста (обработчики теперь не нужны — ProductCard сам их возьмёт)
   const { cart } = useCart();
 
-  useEffect(() => { loadProducts(); }, []);
+  // ⬇️ ВСЯ загрузка данных — в одной строке
+  const { data: products, isLoading, error } = useQuery({
+    queryKey: ['products'],
+    queryFn: () =>
+      fetch('/catalog.json').then((res) => {
+        if (!res.ok) throw new Error(`Ошибка HTTP: ${res.status}`);
+        return res.json();
+      }),
+  });
 
-  const loadProducts = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const response = await fetch('/catalog.json');
-
-      if (!response.ok) {
-        throw new Error(`Ошибка HTTP: ${response.status}`);
-      }
-
-      const data = await response.json();
-      setProducts(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const filteredProducts = products.filter((item) =>
+  const filteredProducts = (products || []).filter((item) =>
     item.name.toLowerCase().includes(searchText.toLowerCase())
   );
 
   const renderContent = () => {
     // 1. Сначала проверяем загрузку
-    if (loading)  {
+    if (isLoading)  {
       return <div className={styles.loading}>Загрузка...</div>;
     }
 
@@ -52,12 +35,7 @@ const Catalog = () => {
     if (error)  {
       return (
         <div className={styles.error}>
-          <p>Не удалось загрузить каталог: {error}</p>
-          <button 
-            className={styles.addButton} 
-            onClick={loadProducts}>
-            Повторить
-          </button>
+          <p>Не удалось загрузить каталог: {error.message}</p>
         </div>
       )
     }

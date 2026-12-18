@@ -4,6 +4,7 @@ import {
   Route,
   Navigate,
 } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { CartProvider } from './context/CartContext';
 import { FavoriteProvider } from './context/FavoriteContext';
@@ -16,47 +17,51 @@ import FavoritesPage from './pages/FavoritesPage';
 
 import Header from './components/Header/Header';
 
+const queryClient = new QueryClient();
+
 const App = () => {
   return (
-    <FavoriteProvider>
-      <CartProvider>
-        <BrowserRouter>
-          <Header/>
+    <QueryClientProvider client={queryClient}>
+      <FavoriteProvider>
+        <CartProvider>
+          <BrowserRouter>
+            <Header/>
 
-          <Routes>
-            <Route
-              path="/"
-              element={<Navigate to="/catalog" replace />}
-            />
+            <Routes>
+              <Route
+                path="/"
+                element={<Navigate to="/catalog" replace />}
+              />
 
-            <Route
-              path="/catalog"
-              element={<Catalog />}
-            />
+              <Route
+                path="/catalog"
+                element={<Catalog />}
+              />
 
-            <Route
-              path="/cart"
-              element={<CartPage />}
-            />
+              <Route
+                path="/cart"
+                element={<CartPage />}
+              />
 
-            <Route 
-              path="/favorites" 
-              element={<FavoritesPage />} 
-            />
+              <Route 
+                path="/favorites" 
+                element={<FavoritesPage />} 
+              />
 
-            <Route
-              path="/product/:id"
-              element={<ProductPage />}
-            />
+              <Route
+                path="/product/:id"
+                element={<ProductPage />}
+              />
 
-            <Route
-              path="/*"
-              element={<NotFoundPage />}
-            />
-          </Routes>
-        </BrowserRouter>
-      </CartProvider>
-    </FavoriteProvider>
+              <Route
+                path="/*"
+                element={<NotFoundPage />}
+              />
+            </Routes>
+          </BrowserRouter>
+        </CartProvider>
+      </FavoriteProvider>
+    </QueryClientProvider>
   );
 };
 

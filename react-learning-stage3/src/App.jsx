@@ -12,6 +12,7 @@ import Catalog from './pages/Catalog';
 import ProductPage from './pages/ProductPage';
 import NotFoundPage from './pages/NotFoundPage';
 import CartPage from './pages/CartPage';
+import FavoritesPage from './pages/FavoritesPage';
 
 import Header from './components/Header/Header';
 
@@ -55,7 +56,7 @@ const App = () => {
           </Routes>
         </BrowserRouter>
       </CartProvider>
-      </FavoriteProvider>
+    </FavoriteProvider>
   );
 };
 

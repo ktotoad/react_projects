@@ -8,11 +8,11 @@ const ProductPage = () => {
   const { id } = useParams();
   const { favorites, toggleFavorite } = useFavorite();
 
-  const isFavorite = favorites.some((f) => f.id === product.id);
-
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const isFavorite = favorites.some((f) => f.id === product.id);
 
   const loadProduct = async () => {
     try {

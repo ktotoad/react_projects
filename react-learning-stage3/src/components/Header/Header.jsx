@@ -20,7 +20,7 @@ const Header = () => {
             </Link>
             <Link to="/cart">
               Корзина 
-              {cartCount > 0 & <b>{cartCount}</b>}
+              {cartCount > 0 && <b>{cartCount}</b>}
             </Link>
           </nav>
         </div>

@@ -19,6 +19,37 @@ const CheckoutPage = () => {
 
   const total = cart.reduce((sum, item) => sum + item.price * item.count, 0);
 
+  const formatPhone = (value) => {
+    // Убираем всё, кроме цифр
+    const digits = value.replace(/\D/g, '');
+    
+    // Если первая цифра 7 или 8, убираем её (добавим +7 автоматически)
+    let cleaned = digits;
+    if (digits.startsWith('7') || digits.startsWith('8')) {
+      cleaned = digits.slice(1);
+    }
+    
+    // Ограничиваем до 10 цифр (код + номер)
+    cleaned = cleaned.slice(0, 10);
+    
+    // Форматируем
+    let formatted = '+7';
+    if (cleaned.length > 0) {
+      formatted += ` (${cleaned.slice(0, 3)}`;
+    }
+    if (cleaned.length >= 3) {
+      formatted += `) ${cleaned.slice(3, 6)}`;
+    }
+    if (cleaned.length >= 6) {
+      formatted += `-${cleaned.slice(6, 8)}`;
+    }
+    if (cleaned.length >= 8) {
+      formatted += `-${cleaned.slice(8, 10)}`;
+    }
+    
+    return formatted;
+  };
+
   const validate = () => {
     const newErrors = {};
 
@@ -50,7 +81,16 @@ const CheckoutPage = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    
+    // Если это телефон — форматируем
+    if (name === 'phone') {
+      const formatted = formatPhone(value);
+      setFormData((prev) => ({ ...prev, [name]: formatted }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
+    
+    // Убираем ошибку поля при изменении
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: null }));
     }

@@ -14,6 +14,7 @@ import ProductPage from './pages/ProductPage';
 import NotFoundPage from './pages/NotFoundPage';
 import CartPage from './pages/CartPage';
 import FavoritesPage from './pages/FavoritesPage';
+import CheckoutPage from './pages/CheckoutPage';
 
 import Header from './components/Header/Header';
 
@@ -63,6 +64,11 @@ const App = () => {
               <Route
                 path="/*"
                 element={<NotFoundPage />}
+              />
+
+              <Route 
+                path="/checkout"
+                element={<CheckoutPage />} 
               />
             </Routes>
           </BrowserRouter>

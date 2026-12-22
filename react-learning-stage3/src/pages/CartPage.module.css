@@ -45,3 +45,24 @@
     background: #d32f2f;
     color: white;
 }
+
+.actions {
+    display: flex;
+    gap: 12px;
+  }
+  
+  .checkoutBtn {
+    padding: 10px 20px;
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  
+  .checkoutBtn:hover {
+    background: #0052a3;
+  }

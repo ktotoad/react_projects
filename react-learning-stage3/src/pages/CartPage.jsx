@@ -29,12 +29,17 @@ const CartPage = () => {
                             </div>
                             <div className={styles.footer}>    
                                 <p className={styles.total}>Итого: {total} руб.</p>
-                                <button 
-                                    className={styles.clearBtn} 
-                                    onClick={handleClearCart}
-                                >
-                                    Очистить корзину
-                                </button>
+                                <div className={styles.actions}>
+                                    <Link to="/checkout" className={styles.checkoutBtn}>
+                                        Оформить заказ
+                                    </Link>
+                                    <button 
+                                        className={styles.clearBtn} 
+                                        onClick={handleClearCart}
+                                    >
+                                        Очистить корзину
+                                    </button>
+                                </div>
                             </div>
                         </>
                     )}

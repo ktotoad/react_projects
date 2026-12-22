@@ -1,9 +1,99 @@
 .checkout {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 24px;
-  }
-  
-  .checkout h1 {
-    margin-bottom: 24px;
-  }
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.checkout h1 {
+  margin-bottom: 24px;
+}
+
+/* Сводка заказа */
+.orderSummary {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.orderSummary h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.items {
+  margin-bottom: 24px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.itemInfo h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.quantity {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.itemTotal {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 2px solid #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.totalPrice {
+  font-size: 22px;
+  color: #0066cc;
+}
+
+/* Заглушка для формы */
+.formPlaceholder {
+  background: #fff;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  color: #999;
+  margin-bottom: 24px;
+}
+
+.backLink {
+  display: inline-block;
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.empty {
+  color: #666;
+  margin-bottom: 16px;
+}
